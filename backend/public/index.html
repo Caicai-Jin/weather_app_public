@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>WeatherWise</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+
+  <div class="app-header">
+  <div class="user-greeting">
+    <span style="color: #888">Good Evening,</span>
+    <h3 id="currentUserName">Student</h3>
+  </div>
+  <div class="profile-icon" id="currentUserAvatar">S</div>
+</div>
+
+    <main class="app-container">
+      <section id="view-home" class="view-section active">
+<div class="search-bar">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="text" placeholder="Search courses, zones..." />
+</div>
+
+<div class="card auth-card">
+  <div class="row" style="justify-content: space-between; align-items: center">
+    <div>
+      <h3 style="margin: 0; font-size: 18px">Student Login</h3>
+      <p
+        id="authStatus"
+        style="margin: 4px 0 0; font-size: 13px; color: #aaa"
+      >
+        Not logged in
+      </p>
+    </div>
+  </div>
+
+  <div class="form-grid" style="margin-top: 15px">
+    <div class="field">
+      <label>Student Account</label>
+      <input
+        id="loginStudentAccount"
+        type="text"
+        placeholder="Ex: student1 or student ID"
+      />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Enter password"
+      />
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button id="loginBtn" class="primary-btn">Login</button>
+    <button id="logoutBtn" class="danger-btn" style="display: none">
+      Logout
+    </button>
+  </div>
+</div>
+
+<div class="banner-card" onclick="navigateTo('view-weather')">
+          <div class="banner-text">
+            <h2>Weather Wise</h2>
+            <p>Live Campus Forecast</p>
+          </div>
+          <i
+            class="fa-solid fa-cloud-sun"
+            style="font-size: 40px; opacity: 0.8"
+          ></i>
+        </div>
+
+        <h3 class="section-header">Quick Access</h3>
+        <div class="grid-menu">
+          <div class="grid-item" onclick="navigateTo('view-classes')">
+            <div class="icon-box blue-gradient">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <span>Schedule</span>
+          </div>
+          <div class="grid-item" onclick="navigateTo('view-map')">
+            <div class="icon-box green-gradient">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <span>Map</span>
+          </div>
+          <div class="grid-item" onclick="navigateTo('view-buildings')">
+            <div class="icon-box orange-gradient">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <span>Buildings</span>
+          </div>
+          <div class="grid-item" onclick="navigateTo('view-categories')">
+            <div class="icon-box purple-gradient">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span>Cats</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-buildings" class="view-section hidden">
+        <h2 class="page-title">Campus Buildings</h2>
+        <div class="card">
+          <p style="color: #aaa">
+            List of University of Windsor buildings will appear here.
+          </p>
+        </div>
+      </section>
+
+      <section id="view-menu" class="view-section hidden">
+        <h2 class="page-title">Menu</h2>
+
+        <div class="menu-list">
+          <div class="menu-item" onclick="navigateTo('view-classes')">
+            <div class="menu-icon"><i class="fa-solid fa-bookmark"></i></div>
+            <div class="menu-text">
+              <h4>Saved Classes</h4>
+              <p>Manage your schedule</p>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-item" onclick="navigateTo('view-weather')">
+            <div class="menu-icon"><i class="fa-solid fa-cloud"></i></div>
+            <div class="menu-text">
+              <h4>Weather Wise</h4>
+              <p>Detailed Forecast</p>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-icon"><i class="fa-solid fa-gear"></i></div>
+            <div class="menu-text">
+              <h4>Settings</h4>
+              <p>App preferences</p>
+            </div>
+            <div class="menu-arrow">›</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-categories" class="view-section hidden">
+        <h2 class="page-title">Categories</h2>
+        <div class="category-list">
+          <div class="category-card" onclick="navigateTo('view-weather')">
+            <div class="cat-image weather-bg"></div>
+            <div class="cat-content">
+              <h4>Weather</h4>
+              <p>Rain, Snow, Wind</p>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="cat-image campus-bg"></div>
+            <div class="cat-content">
+              <h4>Study Spots</h4>
+              <p>Quiet zones</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-map" class="view-section hidden">
+        <h2 class="page-title">Campus Map</h2>
+        <div
+          class="card"
+          style="
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2c2c2e;
+          "
+        >
+          <i class="fa-solid fa-map" style="font-size: 50px; color: #555"></i>
+        </div>
+      </section>
+
+      <section id="view-classes" class="view-section hidden">
+        <h2 class="page-title">Saved Classes</h2>
+
+        <div class="card">
+          <div class="google-sync-section">
+            <div
+              class="row"
+              style="justify-content: space-between; align-items: center"
+            >
+              <div><strong>Google Calendar</strong></div>
+              <button id="googleSyncBtn" class="google-btn">
+                <i class="fa-brands fa-google"></i> Sync
+              </button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Class Name</label>
+              <input id="className" type="text" placeholder="Ex: COMP-1400" />
+            </div>
+            <div class="field">
+              <label>Location</label>
+              <select id="classZone"></select>
+            </div>
+            <div class="field">
+              <label>Start</label>
+              <input id="startTime" type="time" />
+            </div>
+            <div class="field">
+              <label>End</label>
+              <input id="endTime" type="time" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 15px;">
+              <label>Days</label>
+                <div class="days-checkboxes" style="display:flex; gap:15px; color:#aaa;">
+                    <label><input type="checkbox" name="day" value="1" /> M</label>
+                    <label><input type="checkbox" name="day" value="2" /> T</label>
+                    <label><input type="checkbox" name="day" value="3" /> W</label>
+                    <label><input type="checkbox" name="day" value="4" /> Th</label>
+                    <label><input type="checkbox" name="day" value="5" /> F</label>
+                    <label><input type="checkbox" name="day" value="6" /> S</label>
+                    <label><input type="checkbox" name="day" value="0" /> Su</label>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button id="addClassBtn" class="primary-btn">Add Class</button>
+                <button id="clearScheduleBtn" class="danger-btn">Clear</button>
+            </div>
+        </div>
+
+
+          <div class="list-header">
+            <h3>Your Schedule</h3>
+            <button id="toggleViewBtn" class="text-btn">List / Table</button>
+          </div>
+          <div id="scheduleList" class="schedule-list"></div>
+          <div id="scheduleTable" class="scheduleTableWrap" style="display: none"></div>
+      </section>
+
+      <section id="view-weather" class="view-section hidden">
+        <h2 class="page-title">Weather Wise</h2>
+
+        <div class="card weather-card-bg">
+          <h2 style="color: white; border: none; margin-bottom: 5px">
+            Current
+          </h2>
+          <div id="nowContent" style="color: white">Loading...</div>
+        </div>
+
+        <div class="card">
+          <h2>Today's Advice</h2>
+          <div id="adviceContent" style="color: #ccc">
+            Add classes to see advice.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <label>Check Zone:</label>
+            <select id="zoneSelect"></select>
+          </div>
+          <div id="forecastContent" style="margin-top: 15px">Loading...</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="nav-item" onclick="navigateTo('view-home')">
+        <i class="fa-solid fa-house"></i>
+        <span class="nav-label">Home</span>
+      </div>
+
+      <div class="nav-item" onclick="navigateTo('view-buildings')">
+        <i class="fa-solid fa-building"></i>
+        <span class="nav-label">Buildings</span>
+      </div>
+
+      <div class="nav-fab-container">
+        <button class="menu-fab" onclick="navigateTo('view-menu')">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="nav-item" onclick="navigateTo('view-categories')">
+        <i class="fa-solid fa-layer-group"></i>
+        <span class="nav-label">Categories</span>
+      </div>
+
+      <div class="nav-item" onclick="navigateTo('view-map')">
+        <i class="fa-solid fa-map"></i>
+        <span class="nav-label">Map</span>
+      </div>
+    </nav>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
